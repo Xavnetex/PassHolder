@@ -23,15 +23,15 @@ function composeCode(string $email, string $code, bool $verify): PHPMailer {
     $mail->CharSet = 'UTF-8';
     $mail->setFrom($mail->Username, 'PassHolder');
     $mail->addAddress($email);
-    $title = $verify ? 'E-posta doğrulama' : 'Parola sıfırlama';
+    $title = $verify ? 'Email verification' : 'Password reset';
     $mail->Subject = "PassHolder · $title";
     $mail->isHTML(true);
     $mail->Body = "<div style='font:16px Arial;color:#12221e;padding:28px'>
         <strong style='color:#087855'>PassHolder</strong><h2>$title</h2>
-        <p>Tek kullanımlık kodunuz 10 dakika geçerlidir.</p>
+        <p>Your one-time code expires in 10 minutes.</p>
         <p style='font: bold 20px monospace;letter-spacing:2px'>$code</p>
-        <p>Kodu kimseyle paylaşmayın. Bu isteği siz başlatmadıysanız iletiyi yok sayın.</p></div>";
-    $mail->AltBody = "$title kodunuz: $code\n10 dakika geçerlidir. Kimseyle paylaşmayın.";
+        <p>Never share this code. If you did not request it, ignore this message.</p></div>";
+    $mail->AltBody = "$title code: $code\nValid for 10 minutes. Never share this code.";
     return $mail;
 }
 

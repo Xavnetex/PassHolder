@@ -2,7 +2,8 @@ Options -Indexes
 php_flag display_errors Off
 php_flag log_errors On
 RewriteEngine On
-RewriteRule "(^|/)(\.|vendor(?:/|$))" - [F,NC]
+RewriteRule ^(?:index\.php|assets/(?:apps/|fonts/)?[A-Za-z0-9_-]+\.(?:svg|woff2|css|js))$ - [L]
+RewriteRule . - [F,L]
 <FilesMatch "(?i)^(config.*\.php.*|(?:bootstrap|auth|ui|workspace|mail|actions|smtp-check)\.php|schema\.sql|composer\.(json|lock)|README\.md|.*\.(?:bak|log)|\..*)$">
 Require all denied
 </FilesMatch>
