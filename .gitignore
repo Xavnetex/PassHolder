@@ -1,4 +1,8 @@
 /config.php
 /vendor/
-/.env
+.env
+.env.*
+!.env.example
+config.php.*
 *.log
+*.bak

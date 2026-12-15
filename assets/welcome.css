@@ -1,1 +1,7 @@
-.welcome{text-align:center;overflow:hidden;animation:ph-enter .65s ease both}.welcome-logo{font-size:72px;color:var(--accent);animation:ph-pulse 2s ease-in-out infinite}.welcome small{letter-spacing:3px;color:var(--accent)}.welcome h2{font-size:clamp(25px,5vw,44px);overflow-wrap:anywhere}.welcome-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:28px 0}.welcome-cards article{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg);animation:ph-enter .7s ease both}.welcome-cards article:nth-child(2){animation-delay:.15s}.welcome-cards article:nth-child(3){animation-delay:.3s}.welcome form{max-width:320px;margin:auto}@keyframes ph-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes ph-pulse{50%{transform:scale(1.12);opacity:.75}}@media(prefers-reduced-motion:reduce){.welcome,.welcome-logo,.welcome-cards article{animation:none}}
+.welcome{text-align:center;background:radial-gradient(ellipse at top,#11be8421,transparent 75%),var(--panel);padding:56px 24px}
+.welcome>svg{width:70px;height:70px;color:var(--green);animation:pulse 2s ease-in-out infinite}
+.welcome h1{margin:18px 0}.welcome .cards article{border:1px solid var(--line);border-radius:16px;padding:20px;animation:enter .55s both}
+.welcome article:nth-child(2){animation-delay:.12s}.welcome article:nth-child(3){animation-delay:.24s}
+@keyframes pulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 16px #13d68b66)}}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

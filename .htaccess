@@ -1,4 +1,8 @@
 Options -Indexes
-<FilesMatch "^(config.*\.php|schema\.sql|composer\.(json|lock)|README\.md|\..*)$">
+php_flag display_errors Off
+php_flag log_errors On
+RewriteEngine On
+RewriteRule "(^|/)(\.|vendor(?:/|$))" - [F,NC]
+<FilesMatch "(?i)^(config.*\.php.*|(?:bootstrap|auth|ui|workspace|mail|actions|smtp-check)\.php|schema\.sql|composer\.(json|lock)|README\.md|.*\.(?:bak|log)|\..*)$">
 Require all denied
 </FilesMatch>
